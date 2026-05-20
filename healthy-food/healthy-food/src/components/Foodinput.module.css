@@ -1,0 +1,14 @@
+.food-input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #33eca8 !important;
+    border-radius: 4px;
+    color: #eccd33 !important;
+    background-color: rgb(250, 240, 215);
+}
+
+.food-input::placeholder {
+    color: #92ec33 !important;
+    opacity: 1 !important;
+}
