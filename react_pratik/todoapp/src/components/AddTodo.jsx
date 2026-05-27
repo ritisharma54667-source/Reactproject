@@ -1,19 +1,44 @@
-function AddTodo(){
+import { useState } from "react";
+import { IoIosAddCircle } from "react-icons/io";
+function AddTodo({onNewItem}){
+  
+  const[todoname,setTodoName,]= useState("");
+  const[dueDate,setdueDate,]= useState("");
+  const handleNameChange = (event) => {
+    setTodoName(event.target.value);
+
+  }
+  const handleDateChange= (event) => {
+    setdueDate(event.target.value);
+
+  };
+  const handleAddButtonClicked = () => {
+onNewItem(todoname,dueDate);
+setdueDate("");
+setTodoName("");
+  }
     return (
 <div className="container ">
 
-  <div className="row">
+  <form className="row">
+   
     <div className="col-6">
-      <input type="text" placeholder="Enter todo here" />
+      <input type="text" placeholder="Enter todo here" 
+      value={todoname}
+      onChange={handleNameChange}/>
     </div>
     <div className="col-4">
-      <input type="date" />
+      <input type="date" value={dueDate} onChange={handleDateChange}/>
     </div>
     <div className="col-2">
-<button type="button" className="btn btn-success">ADD</button>
+<button type="button" className="btn btn-success"
+onClick={handleAddButtonClicked}>
+  
+<IoIosAddCircle /></button>
 
     </div>
-  </div>
+    
+  </form>
   </div>)
 }
 export default AddTodo;

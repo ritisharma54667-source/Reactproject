@@ -1,5 +1,5 @@
     
-function TodoItem1 ({ todoname, tododate}){
+function TodoItem ({ todoname, tododate,onDeleteClick}){
    
     return (
        
@@ -12,11 +12,11 @@ function TodoItem1 ({ todoname, tododate}){
      {tododate}
     </div>
     <div className="col-2">
-<button type="button" className="btn btn-danger">DELETE</button>
+<button type="button" className="btn btn-danger"onClick={() => onDeleteClick(todoname)}>DELETE</button>
 
     </div>
   </div>
   </div>
     )
 }
-export default TodoItem1;
+export default TodoItem;
